@@ -72,7 +72,7 @@ td button{padding:5px 10px;font-size:13px}
 @font-face{font-family:SkyOfficial;src:url('assets/fonts/sky-bold.ttf') format('truetype');font-weight:700;font-display:swap}
 #sheet.official-sheet{height:1146px;background:#fff url('assets/report-official-bg.png') center/100% 100% no-repeat;font-family:SkyOfficial,Tahoma,sans-serif;display:block;color:#3d3266}
 .official-field{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;white-space:pre-wrap;line-height:1.35}
-.official-header{right:3.2%;top:6.4%;width:29%;height:5.7%;font-size:12px;font-weight:700;background:#fff}
+.official-header{right:3.2%;top:2.5%;width:32%;height:10%;font-size:14px;font-weight:700;background:#fff;flex-direction:column;line-height:1.35;white-space:normal}
 .official-program{position:absolute;left:5.5%;top:15.5%;width:89%;height:10%}.official-program span{position:absolute;display:block;width:2.4%;height:20%;color:#087c73;font-size:22px;line-height:1}
 .official-program span:nth-child(1){right:1.2%;top:47%}.official-program span:nth-child(2){right:34.8%;top:47%}.official-program span:nth-child(3){right:59.8%;top:47%}.official-program span:nth-child(4){right:86.2%;top:47%}
 .official-program span:nth-child(5){right:1.2%;top:84%}.official-program span:nth-child(6){right:34.8%;top:84%}.official-program span:nth-child(7){right:59.8%;top:84%}.official-program span:nth-child(8){right:86.2%;top:84%}
@@ -83,8 +83,8 @@ td button{padding:5px 10px;font-size:13px}
 .official-mech{left:5.2%;top:41.1%;width:89.5%;height:26.3%;align-items:flex-start;justify-content:flex-start;text-align:right;padding:1.1% 1.5%;font-size:15px}
 .official-mech ol{margin:0;padding-inline-start:24px;line-height:1.65}
 .official-means{left:5.2%;top:70.2%;width:89.5%;height:14.2%;align-content:start;justify-content:flex-start;text-align:right;padding:1%;font-size:13px;gap:4px}.official-means{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap}.official-witness-labels{flex:none;max-height:32px;overflow:hidden;line-height:16px}.official-witness-grid{display:grid;flex:1;min-height:0;gap:4px}.official-witness-grid img{width:100%;height:100%;min-height:0;object-fit:contain;background:#fff}.witness-extra{width:794px;height:1123px;background:white;padding:36px;box-sizing:border-box;color:#16445a;display:flex;flex-direction:column;gap:16px}.witness-extra img{width:100%;height:100%;min-height:0;object-fit:contain}.witness-extra-grid{display:grid;flex:1;min-height:0;gap:12px}.witness-extra-grid figure{margin:0;min-height:0;display:flex;flex-direction:column}.witness-extra-grid figure img{flex:1;min-height:0}.witness-extra-grid figcaption{text-align:center;font-size:14px}
-.official-sign{top:91.1%;width:30%;height:2.8%;font-size:12px;font-weight:700}.official-sign.left{left:7%}.official-sign.right{right:7%}
-@media(max-width:520px){.official-header{font-size:11px}.official-program{font-size:12px}.official-mech{font-size:12px}.official-means{font-size:10px}}
+.official-sign{top:89.9%;width:32%;height:4%;font-size:19px;font-weight:700;background:#fff;line-height:1.2}.official-sign.left{left:7%}.official-sign.right{right:7%}.official-sheet::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3%;background:#fff;pointer-events:none}
+@media(max-width:520px){.official-header{font-size:14px}.official-program{font-size:12px}.official-mech{font-size:12px}.official-means{font-size:10px}}
 </style>
 </head>
 <body>
@@ -232,7 +232,7 @@ function render(){
     const first=witnesses.slice(0,4), witness=`<div class="official-witness-labels">${means.map(x=>"✓ "+esc(x)).join(" • ")}</div>${first.length?`<div class="official-witness-grid" style="grid-template-columns:repeat(${first.length===1?1:2},minmax(0,1fr));grid-template-rows:repeat(${first.length>2?2:1},minmax(0,1fr))">${first.map(item=>`<img src="${item.src}" alt="${esc(item.label)}">`).join("")}</div>`:""}`;
     renderExtraWitnesses(witnesses.slice(4),genderText(a[1]));
     const target=esc($("targetGroup").value.trim()||genderText(a[4]));
-    sheet.innerHTML=`<div class="official-field official-header">${hl().map(esc).join("<br>")}</div>
+    sheet.innerHTML=`<div class="official-field official-header">${["المملكة العربية السعودية","وزارة التعليم",...hl()].map(x=>`<div>${esc(x)}</div>`).join("")}</div>
       <div class="official-field official-program">${checks}</div>
       <div class="official-field official-activity">${esc(genderText(a[1]))}</div>
       <div class="official-field official-target">${target}</div>
